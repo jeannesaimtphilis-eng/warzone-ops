@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="O1jwJTfPFuEranbtnrWHGEABw5sWWcPk4tFvS5Dr-B4" />
+  <title>WARZONE OPS - Arena Showdown</title>
+
+  <!-- Favicon & Métadonnées SEO -->
+  <link rel="icon" type="image/png" href="./img/logo.png">
+  <meta name="description" content="Bienvenue dans notre jeu Arena Showdown ! WARZONE OPS est un jeu de tir 3D tactique sur navigateur et mobile. Inscriptions ouvertes pour le 4 mai 2027.">
+  <meta name="keywords" content="Arena Showdown, Warzone Ops, jeu 3D, jeu de tir, FPS mobile, jeu navigateur, 2027">
+
+  <!-- Open Graph / Réseaux Sociaux -->
+  <meta property="og:title" content="WARZONE OPS - Arena Showdown 3D">
+  <meta property="og:description" content="Bienvenue dans notre jeu Arena Showdown ! Prépare ton équipement et valide ton accès pour la sortie le 4 mai 2027.">
+  <meta property="og:image" content="./img/hero.png">
+  <meta property="og:type" content="website">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- En-tête -->
+  <header>
+    <div class="brand">
+      <img src="./img/logo.png" alt="Logo Warzone Ops" class="logo-img">
+      <span class="logo">WARZONE OPS</span>
+    </div>
+    <nav>
+      <a href="#briefing">Briefing</a>
+      <a href="#sortie">Sortie 2027</a>
+      <a href="#modes">Modes</a>
+      <a href="#zone-combat">Arena Showdown</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <!-- Bannière principale -->
+  <section class="hero" id="briefing" style="background: linear-gradient(180deg, rgba(11, 12, 14, 0.55) 0%, rgba(11, 12, 14, 0.92) 100%), url('./img/hero.png') center/cover no-repeat;">
+    <span class="tag">ARENA SHOWDOWN</span>
+    <h1>BIENVENUE DANS NOTRE JEU ARENA SHOWDOWN</h1>
+    <p>Prépare ton équipement, entre sur le champ de bataille tactique en 3D et domine la zone d'opération.</p>
+    <div class="hero-actions">
+      <a href="#sortie" class="btn btn-primary">S'INSCRIRE POUR 2027</a>
+      <a href="#zone-combat" class="btn btn-outline">TESTER L'ARÈNE</a>
+    </div>
+  </section>
+
+  <!-- Sortie officielle & Pré-inscription -->
+  <section class="launch-section" id="sortie">
+    <div class="launch-box">
+      <span class="tag">STATUT : FONDATEUR 2027</span>
+      <h2>DÉPLOIEMENT LE 4 MAI 2027</h2>
+      <p class="launch-desc">
+        Inscris-toi maintenant pour débloquer le <strong>Badge Pionnier Exclusif</strong> lors du lancement officiel d'Arena Showdown.
+      </p>
+
+      <!-- Compte à rebours -->
+      <div id="countdown" class="countdown-grid">
+        <div class="time-box"><span id="days">00</span><small>JOURS</small></div>
+        <div class="time-box"><span id="hours">00</span><small>HEURES</small></div>
+        <div class="time-box"><span id="minutes">00</span><small>MIN</small></div>
+        <div class="time-box"><span id="seconds">00</span><small>SEC</small></div>
+      </div>
+
+      <!-- Étape 1 : Formulaire -->
+      <form id="preregister-form" class="signup-form">
+        <div class="form-row">
+          <input type="email" id="player-email" placeholder="Ton adresse e-mail *" required>
+          <input type="password" id="player-password" placeholder="Mot de passe (optionnel)">
+        </div>
+
+        <div class="terms-row">
+          <input type="checkbox" id="accept-terms" required>
+          <label for="accept-terms">J'accepte les <a href="#" onclick="alert('Conditions : Respecter la communauté et valider les informations de lancement.'); return false;">conditions d'utilisation</a>.</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">GÉNÉRER LE CODE À 6 CHIFFRES</button>
+      </form>
+
+      <!-- Étape 2 : Vérification du Code -->
+      <form id="code-verification-form" class="signup-form" style="display: none; margin-top: 20px;">
+        <p class="code-info">Saisis le code à 6 chiffres généré pour valider ton accès :</p>
+        <div class="form-row" style="grid-template-columns: 1fr;">
+          <input type="text" id="verification-code" maxlength="6" placeholder="Ex: 482910 *" required style="text-align: center; letter-spacing: 4px; font-size: 1.2rem;">
+        </div>
+        <div class="code-actions">
+          <button type="submit" class="btn btn-primary">VALIDER MON ACCÈS</button>
+          <button type="button" id="resend-code-btn" class="btn btn-secondary">NOUVEAU CODE</button>
+        </div>
+      </form>
+
+      <p id="form-status" class="form-status"></p>
+
+      <!-- Affiché une fois l'inscription validée (les formulaires restent cachés) -->
+      <div id="founder-confirmed-box" class="confirmed-box" style="display: none;">
+        <span class="badge">COMPTE FONDATEUR ACTIF</span>
+        <h3 id="confirmed-email-display"></h3>
+        <p>Bienvenue dans la communauté Arena Showdown ! Ton accès est réservé pour le <strong>4 mai 2027</strong>.</p>
+        <button type="button" id="reset-registration-btn" class="btn btn-secondary">CHANGER DE COMPTE (TEST)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modes de jeu -->
+  <section class="modes-section" id="modes">
+    <h2>MODES DE JEU ARENA SHOWDOWN</h2>
+    <div class="modes-grid">
+      <div class="mode-card">
+        <span class="badge">TACTIQUE</span>
+        <h3>Escarmouche Urbaine</h3>
+        <p>Affrontements rapides entre les bâtiments et ruines, avec prise de position et couverture.</p>
+      </div>
+      <div class="mode-card">
+        <span class="badge">ENDURANCE</span>
+        <h3>Survie en Zone</h3>
+        <p>Tiens la ligne face à des vagues d'ennemis de plus en plus agressives et gère tes ressources.</p>
+      </div>
+      <div class="mode-card">
+        <span class="badge">BLINDÉS</span>
+        <h3>Assaut Lourd</h3>
+        <p>Combats à grande échelle mêlant infanterie, positions fortifiées et soutien blindé.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Configuration requise / Specs -->
+  <section class="specs-section" id="specs">
+    <h2>CONFIGURATION TECHNIQUE</h2>
+    <div class="specs-grid">
+      <div class="spec-card">
+        <h3>COMPATIBILITÉ</h3>
+        <p>Android, iOS & Navigateurs Web (Chrome / Safari)</p>
+      </div>
+      <div class="spec-card">
+        <h3>GRAPHISMES</h3>
+        <p>Moteur 3D optimisé (Rendu 30 / 60 FPS sur Mobile)</p>
+      </div>
+      <div class="spec-card">
+        <h3>COMMANDES</h3>
+        <p>Joystick Tactile & Support Clavier / Souris</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zone de Jeu -->
+  <section class="game-section" id="zone-combat">
+    <div class="section-header">
+      <h2>ARENA SHOWDOWN : ZONE DE COMBAT</h2>
+      <button class="btn btn-small" onclick="toggleFullscreen()">PLEIN ÉCRAN</button>
+    </div>
+
+    <div class="game-container" id="game-box">
+      <iframe src="jeu-guerre.html" id="game-frame" title="Jeu de Guerre Arena Showdown"></iframe>
+    </div>
+  </section>
+
+  <!-- Galerie visuelle -->
+  <section class="gallery-section" id="recon">
+    <h2>RECONNAISSANCE VISUELLE</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="./img/base.png" alt="Base militaire fortifiée">
+        <div class="card-info">
+          <span class="badge">SECTEUR</span>
+          <h3>Base Fortifiée</h3>
+          <p>Tours de guet, sacs de sable et véhicules tactiques.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="./img/tank.png" alt="Char blindé sur le champ de bataille">
+        <div class="card-info">
+          <span class="badge">BLINDÉS</span>
+          <h3>Assaut Lourd</h3>
+          <p>Chars d'assaut et soutien aérien sous le feu ennemi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section" id="faq">
+    <h2>QUESTIONS FRÉQUENTES</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3>Quand sort officiellement Arena Showdown ?</h3>
+        <p>Le lancement officiel est prévu pour le <strong>4 mai 2027</strong>.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Puis-je jouer sur téléphone ?</h3>
+        <p>Oui, le jeu est pensé pour tourner sur navigateur mobile et smartphone avec des commandes adaptées.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Comment fonctionne la validation par code à 6 chiffres ?</h3>
+        <p>Un code est généré lors de la pré-inscription pour valider l'accès, et ton statut est conservé sur ton appareil.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pied de page -->
+  <footer>
+    <p>WARZONE OPS : Arena Showdown // Tous droits réservés — Sortie le 4 Mai 2027</p>
+    <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 5px;">
+      <a href="#" onclick="alert('Vos données d\'inscription restent enregistrées localement sur votre appareil.'); return false;" style="color: #4da3ff; text-decoration: none;">Politique de confidentialité</a>
+    </p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
